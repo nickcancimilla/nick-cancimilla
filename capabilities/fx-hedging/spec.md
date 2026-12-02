@@ -14,7 +14,7 @@
 | **Updated by** | Nicholas Cancimilla |
 | **Date Created** | 2026-12-01 |
 | **Date Updated** | 2026-12-01 |
-| **Version** | 0.1 |
+| **Version** | 0.2 |
 | **LLM Used** | Claude Opus 5.5: sourced the Nov 2 market inputs, asked section-by-section questions, checked my arithmetic, arranged my answers in the template, and reviewed the draft for gaps |
 | **Scenario** | 28, `film-rights` |
 | **Reference date** | 2026-11-02 (Stage 2 start) |
@@ -55,6 +55,8 @@ Every market value below is **indicative, replaced with live data at Stage 4**. 
 | `S_T_BASE` | `S0_in` (base case used on the strategy tabs) |
 | `STEP_FRAC` | 1% (sensitivity step) |
 | `GRID_S_T` | `S0_in * (1 + shock)` per sensitivity row |
+| `GRID_STEPS` | 5 (main grid half-width in steps: −5% to +5%) |
+| `EXT_STEPS` | 10 (extension table half-width in steps: −10% to +10%) |
 
 ---
 
@@ -143,11 +145,11 @@ ASSIGNED_FORWARD_GAP = USD_FORWARD - USD_MM              -> informational, not p
 
 ## 6. Sensitivity Plan
 
-- `STEP_FRAC` = 1%. Generate shocks from −5% to +5% using that step (11 rows).
+- `STEP_FRAC` = 1%. Generate shocks from `-GRID_STEPS * STEP_FRAC` (−5%) to +5% using that step (11 rows).
 - `GRID_S_T = S0_in * (1 + shock)`. Each row's calculations use that row's spot.
 - Columns: unhedged, forward, money market, put (the four strategies), plus a separate call payoff column using `FC_AMT * MAX(row spot - K_CALL, 0)`. Keep it off the chart.
 - **Chart:** one chart. Show the CFO how much each strategy pays as the euro changes, which ones lock in dollars, and what the put protection costs.
-- **Extension table:** separate from the main grid. Shocks from −10% to +10% in 1% steps, so the put-vs-forward break-even (+6.87%) falls inside it. Off the main chart.
+- **Extension table:** separate from the main grid. Shocks from `-EXT_STEPS * STEP_FRAC` (−10%) to +10% in 1% steps, so the put-vs-forward break-even (+6.87%) falls inside it. Off the main chart.
 
 ---
 
@@ -202,3 +204,4 @@ Gray summary cells on Cover, linked to the calculations. Separate output names, 
 | Version | Date | Author | Change |
 |---------|------|--------|--------|
 | 0.1 | 2026-12-01 | Nicholas Cancimilla | Initial draft |
+| 0.2 | 2026-12-01 | Nicholas Cancimilla | Stage 3 audit: added `GRID_STEPS` and `EXT_STEPS` to §2.1 and §6 so the grids hold no typed constants |
