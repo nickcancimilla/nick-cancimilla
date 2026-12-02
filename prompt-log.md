@@ -219,3 +219,35 @@ and arranged my decisions in data/2026-12-01-film-rights-market-data-memo.md.
   rate is continuously compounded, while the workbook uses ACT/360 simple
   interest. It sized the effect (about $4,600 on the gap), and the memo records
   it as a limitation.
+
+## 2026-12-01 (same session, continued)
+
+**What I asked:** Run Stage 5: the independent LLM run (through my Grok bot
+"nick"), the comparison and hand verification, the decision memo, and repo
+polish.
+
+**What you produced:** Claude sent one fixed prompt to the Grok bot with links
+to exactly two documents (spec and market-data memo, pinned to commit b4c5bec),
+with no coaching, and I pasted back the full output. Claude saved the prompt and
+raw output in analysis/2026-12-01-film-rights-llm-run-output.md, built the
+comparison and hand-verification tables, and widened the extension table to ±15%
+(spec v0.3) as its own commit. I made the judgment calls: recommend the put,
+because the quote gap means the forward's lead isn't real and I want to keep the
+euro upside; treat the premium as acceptable insurance; and make full-precision
+inputs the spec v2 change. Claude arranged those decisions in the validation
+analysis and the decision memo, and updated the README engagement index and
+project section (bio unchanged) and the capability README.
+
+**What was wrong and how it was caught:**
+- The Grok bot said the memo's money market was $0.81 off "at full precision".
+  Claude reran both values and showed the bot had used R_FC rounded to 2.9067%
+  from the memo's table. The workbook was right; the memo's rounding was the
+  gap. It is now the spec v2 lesson in my retrospective.
+- The bot correctly found that the live break-even (+10.04%) fell outside the ±10%
+  extension table. It was fixed in spec v0.3.
+- In a question to me, Claude gave the put's break-even against a fairly priced
+  forward as about 1.1124. It caught its own error before writing the memo; the
+  correct value is 1.124535 (+3.22%).
+- The "nick" bot wasn't a blank session (it had a two-question onboarding
+  exchange), and the market-data memo includes the workbook's results. Both are
+  recorded in the validation analysis.
