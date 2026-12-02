@@ -142,3 +142,31 @@ link the spec.
   accept or reject: the extension table had no range, three outputs had no
   expected values, and the base-case put equals the floor (expected, since the
   strike equals spot).
+
+## 2026-12-01 (same session, continued)
+
+**What I asked:** Start Stage 3: have AI build `capabilities/fx-hedging/model.xlsx`
+from my committed spec (v0.1).
+
+**What you produced:** model.xlsx with the 11 tabs from spec §3, named ranges for
+all ten inputs, the derived names, each calculation step and every `OUT_` output,
+formulas only, and the four-color legend applied. The money market is in three
+named steps. The Sensitivity tab runs −5% to +5% in `STEP_FRAC` steps with a
+chart, an off-chart call payoff column, and a −10% to +10% extension table.
+The Checks tab has the parity and loan checks plus each §7 benchmark with its
+tolerance and PASS/FAIL. Claude recalculated the workbook in Excel: all nine
+benchmarks, both checks, the error count and the formula check pass. It also
+updated capabilities/fx-hedging/README.md to link the workbook.
+
+**What was wrong and how it was caught:**
+- The "all outputs are formulas" check showed `#NAME?` in Excel. The build
+  library wrote `ISFORMULA` without the `_xlfn.` prefix Excel needs. Claude
+  caught it by reading the recalculated values and fixed it.
+- The error-count check missed that `#NAME?` because its range didn't cover
+  the Checks results or Cover. The range was widened to include both.
+- Two build choices go beyond the spec: `GRID_STEPS` (5) and `EXT_STEPS` (10)
+  name the grid half-widths, so no constants are typed into grid formulas. They
+  are listed on the Notes tab for my audit.
+- Recalculation test: with `S0_in` set to 1.15 the outputs updated, parity
+  still passed, and the money-market benchmark showed FAIL, as it should for
+  non-original inputs. After restoring 1.1216, every check passed again.

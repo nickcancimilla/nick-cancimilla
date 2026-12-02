@@ -7,10 +7,11 @@ This capability compares ways to convert a future EUR receivable into USD. The f
 [Stage 1 executive brief](../../docs/briefs/2026-11-02-film-rights-hedge-brief.md) defines the exposure, hedge alternatives, assumptions, hypothesis, and analysis plan. Its calculations are preliminary scenario comparisons; the workbook and final recommendation are planned for later stages.
 
 - [Stage 2 model specification](spec.md): named-range contract, tab architecture, calculation flow, sensitivity plan, validation checks, and outputs, at the Nov 2 reference inputs.
+- [Stage 3 workbook](model.xlsx): built by Claude Opus 5.5 from spec v0.1 at the Nov 2 indicative inputs. All §7 check figures pass in Excel.
 
 ## Planned files
 
-- `model.xlsx`: Stage 3 workbook, populated with updated market inputs in Stage 4.
+- `model.xlsx` update: live, timestamped market inputs in Stage 4.
 - `../../analysis/`: Build audit and Stage 5 validation.
 - `../../data/`: Market-data sources and timestamps.
 - `../../docs/decisions/`: Stage 5 hedge decision memo.
