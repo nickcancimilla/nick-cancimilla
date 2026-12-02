@@ -189,3 +189,33 @@ spec.md to v0.2, and updated the workbook to cite v0.2, each in its own commit.
   required, and stopped to ask.
 - The two `#NAME?` fixes happened before the first workbook commit, so they have
   no separate commits. The audit note says so instead of claiming otherwise.
+
+## 2026-12-01 (same session, continued)
+
+**What I asked:** Start Stage 4: retrieve live market data, populate the
+workbook, and prepare the market-data memo.
+
+**What you produced:** Claude pulled the ECB spot, Treasury bill rates (FRED),
+the ECB AAA yield curve, SOFR, and €STR, and computed CIP forwards for each rate
+choice. I made four decisions: Nov 30 close for all inputs, an interpolated
+T-bill rate (4.39%) and the ECB AAA 9-month rate (2.9067%), keeping the bank's
+1.1756 quote and reporting the gap, and gating the §7 benchmarks. Claude
+committed the gate as a structural fix, entered the live values through the
+input cells in Excel, verified the outputs by hand, ran the FX Lab cross-check,
+and arranged my decisions in data/2026-12-01-film-rights-market-data-memo.md.
+
+**What was wrong and how it was caught:**
+- Dec 1 Treasury and ECB yield-curve data weren't published yet when the data
+  was pulled. Claude found this when the downloads came back empty and offered
+  the Nov 30 close for every input.
+- With live inputs, every §7 benchmark would have shown FAIL. The gate now
+  shows "N/A: live inputs" instead; this was committed before population and
+  still passes on the Nov 2 inputs.
+- The FX Lab's put was $2,684.57 higher and it flagged a −$267,158 "parity
+  gap". Claude traced the first to premium financing (my spec) versus paying
+  the premium today (the lab), and the second to the lab comparing against the
+  bank's quote rather than the CIP forward.
+- Claude flagged that the T-bill rate is on a bank-discount basis and the ECB
+  rate is continuously compounded, while the workbook uses ACT/360 simple
+  interest. It sized the effect (about $4,600 on the gap), and the memo records
+  it as a limitation.
