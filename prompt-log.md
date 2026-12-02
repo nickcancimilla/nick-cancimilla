@@ -170,3 +170,22 @@ updated capabilities/fx-hedging/README.md to link the workbook.
 - Recalculation test: with `S0_in` set to 1.15 the outputs updated, parity
   still passed, and the money-market benchmark showed FAIL, as it should for
   non-original inputs. After restoring 1.1216, every check passed again.
+
+## 2026-12-01 (same session, continued)
+
+**What I asked:** Write the Stage 3 audit note for me, then commit, push, and
+submit Phase 3.
+
+**What you produced:** Claude declined to write the note's judgments, since
+AGENTS.md says analyses are mine, and asked me three audit decisions instead:
+keep `GRID_STEPS`/`EXT_STEPS` and add them to the spec, record the `#NAME?` bug
+as two findings, and list the §7 benchmarks as confirmed. It then arranged those
+decisions in analysis/2026-12-01-film-rights-build-audit-analysis.md, updated
+spec.md to v0.2, and updated the workbook to cite v0.2, each in its own commit.
+
+**What was wrong and how it was caught:**
+- Claude was about to submit Phase 3 with only the workbook. It read the Stage 3
+  page first, found that the audit note and individually committed fixes are
+  required, and stopped to ask.
+- The two `#NAME?` fixes happened before the first workbook commit, so they have
+  no separate commits. The audit note says so instead of claiming otherwise.
