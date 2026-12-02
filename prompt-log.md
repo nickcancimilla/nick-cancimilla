@@ -108,3 +108,37 @@ English one.
 - The Markdown version had dropped all AI attribution, though the Word version
   credited Codex with drafting. Claude caught it in review and restored it.
 - The ECB link had reverted to the Croatian page; Claude caught it in review.
+
+## 2026-12-01
+
+**What I asked:** Check the newer feedback, then work through the Stage 2 model
+specification. Claude asked me questions section by section, and I answered and
+made the design decisions. Then I asked Claude to put my answers into the
+template and clean up the formatting.
+
+**What you produced:** capabilities/fx-hedging/spec.md, my answers arranged
+under the eight required sections, using the Nov 2 inputs I chose (ECB spot
+1.1216, SOFR 3.95%, €STR 2.441%, which Claude fetched). Claude checked every
+figure I computed. Claude also updated capabilities/fx-hedging/README.md to
+link the spec.
+
+**What was wrong and how it was caught:**
+- The Nov 22 review that Lamaku points to does not exist on GitHub: there is no
+  review/2026-11-22 branch, file, or pull request. Claude found this by checking
+  the branches and pull requests. It is still unresolved, and I need to ask my
+  instructor.
+- Draft to fix, example 1: my calculation flow used `S_T` for both the base case
+  and every sensitivity row. Claude's review said one named range can't be
+  both. I split it into `S_T_BASE = S0_in` for the strategy tabs and
+  `GRID_S_T = S0_in * (1 + shock)` for each Sensitivity row, driven by
+  `STEP_FRAC = 1%`.
+- Draft to fix, example 2: my parity check said "should be near zero". Claude
+  said that isn't testable. I added `PARITY_OK = ABS(PARITY_GAP) < 0.01` with a
+  PASS/FAIL display, made the assigned-forward gap (+$149,034.66) informational
+  rather than pass/fail, and added a loan-repayment check.
+- Claude's formula for the average put-vs-forward gap mixed positive shortfalls
+  with a negative result. I caught it and used put minus forward throughout.
+- At assembly, Claude marked three remaining gaps as REVIEW FIX items for me to
+  accept or reject: the extension table had no range, three outputs had no
+  expected values, and the base-case put equals the floor (expected, since the
+  strike equals spot).
